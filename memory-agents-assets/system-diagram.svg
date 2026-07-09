@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" fill="none">
+  <rect x="36" y="36" width="1528" height="888" fill="#FBF8F1" stroke="#2F2C27" stroke-width="2"/>
+
+  <rect x="76" y="76" width="1448" height="124" fill="#FBF8F1" stroke="#2F2C27" stroke-width="4"/>
+  <text x="112" y="151" fill="#2F2C27" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="34" font-weight="800">Long-Running Agent Memory Architecture</text>
+
+  <rect x="76" y="226" width="1448" height="44" fill="#3A3733"/>
+  <text x="112" y="255" fill="#FBF8F1" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800" letter-spacing="2.8">RUNTIME FLOW</text>
+  <rect x="76" y="270" width="1448" height="304" fill="#FBF8F1" stroke="#2F2C27" stroke-width="4"/>
+
+  <rect x="108" y="302" width="242" height="96" fill="#FFFDF7" stroke="#4A4640" stroke-width="4"/>
+  <text x="128" y="334" fill="#2F2C27" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800">1. CURRENT INPUT</text>
+  <text x="128" y="364" fill="#4A4640" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="15">
+    <tspan x="128" dy="0">message / document</tspan>
+    <tspan x="128" dy="18">selection / local state</tspan>
+  </text>
+
+  <path d="M350 350H406" stroke="#2F2C27" stroke-width="4"/>
+  <path d="M406 350L392 338" stroke="#2F2C27" stroke-width="4"/>
+  <path d="M406 350L392 362" stroke="#2F2C27" stroke-width="4"/>
+
+  <rect x="406" y="302" width="250" height="96" fill="#E6F0D8" stroke="#4A4640" stroke-width="4"/>
+  <text x="426" y="334" fill="#2F2C27" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800">2. IDENTIFY CONTEXT</text>
+  <text x="426" y="362" fill="#4A4640" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="15">
+    <tspan x="426" dy="0">what is this request</tspan>
+    <tspan x="426" dy="18">actually about?</tspan>
+  </text>
+
+  <path d="M656 350H712" stroke="#2F2C27" stroke-width="4"/>
+  <path d="M712 350L698 338" stroke="#2F2C27" stroke-width="4"/>
+  <path d="M712 350L698 362" stroke="#2F2C27" stroke-width="4"/>
+
+  <rect x="712" y="302" width="250" height="96" fill="#F8E9C7" stroke="#4A4640" stroke-width="4"/>
+  <text x="732" y="334" fill="#2F2C27" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800">3. NORMALIZE TERMS</text>
+  <text x="732" y="362" fill="#4A4640" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="15">
+    <tspan x="732" dy="0">names / aliases</tspan>
+    <tspan x="732" dy="18">repeated references</tspan>
+  </text>
+
+  <path d="M962 350H1018" stroke="#2F2C27" stroke-width="4"/>
+  <path d="M1018 350L1004 338" stroke="#2F2C27" stroke-width="4"/>
+  <path d="M1018 350L1004 362" stroke="#2F2C27" stroke-width="4"/>
+
+  <rect x="1018" y="302" width="300" height="96" fill="#F5DEDE" stroke="#4A4640" stroke-width="4"/>
+  <text x="1038" y="334" fill="#2F2C27" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800">4. RETRIEVE + RANK</text>
+  <text x="1038" y="362" fill="#4A4640" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="15">
+    <tspan x="1038" dy="0">direct / related</tspan>
+    <tspan x="1038" dy="18">recent / useful</tspan>
+  </text>
+
+  <rect x="108" y="442" width="372" height="96" fill="#3A3733" stroke="#3A3733" stroke-width="4"/>
+  <text x="128" y="474" fill="#FBF8F1" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800">5. PROMPT INJECTION</text>
+  <text x="128" y="502" fill="#FBF8F1" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="15">
+    <tspan x="128" dy="0">keep it focussed:</tspan>
+    <tspan x="128" dy="18">facts, open loops, linked context</tspan>
+  </text>
+
+  <path d="M480 490H556" stroke="#2F2C27" stroke-width="4"/>
+  <path d="M556 490L542 478" stroke="#2F2C27" stroke-width="4"/>
+  <path d="M556 490L542 502" stroke="#2F2C27" stroke-width="4"/>
+
+  <rect x="556" y="442" width="284" height="96" fill="#FFFDF7" stroke="#4A4640" stroke-width="4"/>
+  <text x="576" y="474" fill="#2F2C27" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800">6. MODEL CALL</text>
+  <text x="576" y="506" fill="#4A4640" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="15">selected memory only</text>
+
+  <path d="M840 490H916" stroke="#2F2C27" stroke-width="4"/>
+  <path d="M916 490L902 478" stroke="#2F2C27" stroke-width="4"/>
+  <path d="M916 490L902 502" stroke="#2F2C27" stroke-width="4"/>
+
+  <rect x="916" y="442" width="510" height="96" fill="#DDEFD8" stroke="#4A4640" stroke-width="4"/>
+  <text x="936" y="474" fill="#2F2C27" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800">7. BACKGROUND UPDATE</text>
+  <text x="936" y="502" fill="#4A4640" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="15">
+    <tspan x="936" dy="0">add / merge / update / ignore</tspan>
+    <tspan x="936" dy="18">after the response</tspan>
+  </text>
+
+  <rect x="76" y="606" width="1448" height="44" fill="#3A3733"/>
+  <text x="112" y="635" fill="#FBF8F1" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800" letter-spacing="2.8">MEMORY MODEL</text>
+  <rect x="76" y="650" width="1448" height="208" fill="#FBF8F1" stroke="#2F2C27" stroke-width="4"/>
+
+  <rect x="108" y="678" width="300" height="92" fill="#FFFDF7" stroke="#4A4640" stroke-width="4"/>
+  <text x="128" y="712" fill="#2F2C27" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800">PEOPLE / GROUPS</text>
+  <text x="128" y="744" fill="#4A4640" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="15">contacts, teams, customers</text>
+
+  <rect x="444" y="678" width="300" height="92" fill="#FFFDF7" stroke="#4A4640" stroke-width="4"/>
+  <text x="464" y="712" fill="#2F2C27" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800">WORK CONTEXT</text>
+  <text x="464" y="740" fill="#4A4640" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="15">
+    <tspan x="464" dy="0">conversation, doc,</tspan>
+    <tspan x="464" dy="18">ticket, workspace</tspan>
+  </text>
+
+  <rect x="780" y="678" width="300" height="92" fill="#FFFDF7" stroke="#4A4640" stroke-width="4"/>
+  <text x="800" y="712" fill="#2F2C27" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800">ENTITIES</text>
+  <text x="800" y="740" fill="#4A4640" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="15">
+    <tspan x="800" dy="0">projects, topics,</tspan>
+    <tspan x="800" dy="18">products, deadlines</tspan>
+  </text>
+
+  <rect x="1116" y="678" width="310" height="92" fill="#FFFDF7" stroke="#4A4640" stroke-width="4"/>
+  <text x="1136" y="712" fill="#2F2C27" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="18" font-weight="800">DIRECT LINKS</text>
+  <text x="1136" y="740" fill="#4A4640" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="15">
+    <tspan x="1136" dy="0">related memory</tspan>
+    <tspan x="1136" dy="18">without a broad search</tspan>
+  </text>
+
+  <rect x="108" y="794" width="1318" height="36" fill="#FBF8F1" stroke="#4A4640" stroke-width="4"/>
+  <text x="128" y="817" fill="#4A4640" font-family="'JetBrains Mono', 'IBM Plex Mono', monospace" font-size="15">Each stored item keeps: facts | preferences | open loops | related objects | importance over time</text>
+</svg>

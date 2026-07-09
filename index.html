@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory for Agents | Bay Labs</title>
+  <style>
+    :root {
+      --bg: #f9f8f3;
+      --fg: #1a1a1a;
+      --muted: #5d5a52;
+      --line: #d8d4c8;
+      --soft: #ebe9e0;
+      --soft2: #f1efe7;
+      --ink: #2f2c27;
+      --green: #2e5e4e;
+      --olive: #e6f0d8;
+      --amber: #9a5a22;
+      --amber-soft: #f8e9c7;
+      --rose: #8b2f28;
+      --rose-soft: #f5dede;
+      --w: 1920px;
+      --h: 1080px;
+      --font: "JetBrains Mono", "IBM Plex Mono", "Intel One Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #d9d9d9;
+      color: var(--fg);
+      font-family: var(--font);
+    }
+    body { overflow: hidden; }
+    a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+    .viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .deck {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--w);
+      height: var(--h);
+      transform-origin: center center;
+      background: var(--bg);
+      box-shadow: 0 24px 80px rgba(0,0,0,.20);
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: 74px 88px 66px;
+      background:
+        linear-gradient(to right, rgba(0,0,0,.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,.032) 1px, transparent 1px),
+        var(--bg);
+      background-size: 42px 42px;
+    }
+    .slide.active { display: flex; }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 22px;
+      margin-bottom: 44px;
+      color: var(--muted);
+      font-size: 18px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .brand { color: var(--fg); letter-spacing: .18em; }
+    .count { text-align: right; }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      max-width: 1420px;
+      font-size: 90px;
+      line-height: 1.02;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+    h2 {
+      max-width: 1500px;
+      font-size: 66px;
+      line-height: 1.04;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+    h3 {
+      margin-bottom: 12px;
+      font-size: 25px;
+      line-height: 1.2;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    .subhead {
+      margin-top: 28px;
+      max-width: 1180px;
+      color: var(--muted);
+      font-size: 30px;
+      line-height: 1.32;
+      letter-spacing: -.02em;
+    }
+    .eyebrow {
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: 18px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.35;
+    }
+    .slide:not(:first-child) .count,
+    .slide:not(:first-child) .footer {
+      display: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 520px;
+      gap: 56px;
+      align-items: center;
+    }
+    .hero-logo {
+      justify-self: end;
+      width: 420px;
+      height: 420px;
+      object-fit: contain;
+      filter: grayscale(1) contrast(1.05);
+      opacity: .78;
+      mix-blend-mode: multiply;
+    }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+
+    .plain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      margin-top: 54px;
+    }
+    .plain-item {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+    .plain-item h3 { font-size: 25px; }
+    .plain-item p {
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 24px;
+      line-height: 1.35;
+      letter-spacing: -.02em;
+    }
+
+    .structure-layout {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: 38px;
+      align-items: stretch;
+      margin-top: 42px;
+    }
+    .structure-list {
+      display: grid;
+      gap: 16px;
+    }
+    .structure-row {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    .structure-row h3 {
+      margin-bottom: 6px;
+      font-size: 21px;
+    }
+    .structure-row p {
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    .memory-record-example {
+      border: 1px solid var(--line);
+      background: rgba(235,233,224,.58);
+      padding: 24px 28px;
+    }
+    .memory-record-example h3 {
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .memory-record-example pre {
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 20px;
+      line-height: 1.32;
+      white-space: pre-wrap;
+    }
+    .memory-record-example .callout {
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.3;
+    }
+
+    .card {
+      min-height: 150px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(235,233,224,.68);
+      padding: 25px 26px;
+    }
+    .card.compact { min-height: 118px; padding: 20px 22px; }
+    .card.dark { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .card.green { background: var(--olive); }
+    .card.amber { background: var(--amber-soft); }
+    .card.rose { background: var(--rose-soft); }
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.34;
+      letter-spacing: -.015em;
+    }
+    .card.dark p { color: rgba(249,248,243,.78); }
+    .card ul { margin: 8px 0 0; padding-left: 24px; }
+
+    .quote {
+      max-width: 1220px;
+      border-left: 6px solid var(--green);
+      padding-left: 30px;
+      font-size: 58px;
+      line-height: 1.12;
+      letter-spacing: -.045em;
+    }
+    .quote.small { font-size: 42px; max-width: 900px; }
+
+    .bullets {
+      display: grid;
+      gap: 18px;
+    }
+    .bullet {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 27px;
+      line-height: 1.28;
+      letter-spacing: -.025em;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      margin-top: 12px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .loop {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin-top: 48px;
+    }
+    .loop-step {
+      min-height: 170px;
+      border: 1px solid var(--line);
+      background: rgba(249,248,243,.86);
+      padding: 24px;
+      position: relative;
+    }
+    .loop-step:after {
+      content: "->";
+      position: absolute;
+      right: -18px;
+      top: 64px;
+      color: var(--muted);
+      font-size: 18px;
+      letter-spacing: 0;
+      z-index: 2;
+    }
+    .loop-step:last-child:after { display: none; }
+    .loop-step h3 { font-size: 21px; }
+    .loop-step p { color: var(--muted); font-size: 19px; line-height: 1.3; }
+
+    .split {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 46px;
+      align-items: center;
+    }
+    .split.top { align-items: center; }
+
+    .system-frame {
+      border: 1px solid var(--line);
+      background: #fbf8f1;
+      padding: 18px;
+    }
+    .system-frame img {
+      display: block;
+      width: 100%;
+      max-height: 600px;
+      object-fit: contain;
+    }
+    .diagram-full {
+      border: 1px solid var(--line);
+      background: #fbf8f1;
+      padding: 22px;
+    }
+    .diagram-full img {
+      display: block;
+      width: 100%;
+      max-height: 770px;
+      object-fit: contain;
+    }
+
+    .ladder {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid var(--line);
+      background: rgba(249,248,243,.82);
+      margin-top: 42px;
+    }
+    .ladder > div {
+      min-height: 260px;
+      padding: 26px;
+      border-right: 1px solid var(--line);
+    }
+    .ladder > div:last-child { border-right: 0; }
+    .layer {
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: 16px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .ladder p { color: var(--muted); font-size: 23px; line-height: 1.30; }
+
+    .record {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 44px;
+    }
+    .record-name {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .record-name span {
+      color: rgba(249,248,243,.62);
+      font-size: 18px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .record-name strong {
+      display: block;
+      font-size: 42px;
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+    .record-fields {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .field {
+      border: 1px solid var(--line);
+      background: rgba(235,233,224,.72);
+      padding: 24px;
+    }
+    .field h3 { font-size: 20px; }
+    .field p { color: var(--muted); font-size: 20px; line-height: 1.3; }
+
+    .decision-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .decision {
+      min-height: 190px;
+      border: 1px solid var(--line);
+      padding: 26px;
+      background: rgba(249,248,243,.86);
+    }
+    .decision strong {
+      display: block;
+      margin-bottom: 18px;
+      font-size: 34px;
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+    .decision p { color: var(--muted); font-size: 20px; line-height: 1.3; }
+
+    .source-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-top: 34px;
+      font-size: 20px;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+    .source-list div {
+      border-top: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .source-list strong { color: var(--fg); }
+
+    .source { color: var(--muted); font-size: 14px; line-height: 1.25; }
+    .note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    .accent { color: var(--green); }
+    .amber-text { color: var(--amber); }
+    .rose-text { color: var(--rose); }
+
+    .notes {
+      display: none;
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      bottom: 108px;
+      border: 1px solid var(--line);
+      background: rgba(249,248,243,.97);
+      padding: 18px 22px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.35;
+      box-shadow: 0 12px 40px rgba(0,0,0,.12);
+    }
+    .show-notes .slide.active .notes { display: block; }
+
+    @media print {
+      body { overflow: visible; background: var(--bg); }
+      .viewport { display: block; width: auto; height: auto; padding: 0; }
+      .deck { width: var(--w); height: auto; transform: none !important; box-shadow: none; }
+      .slide {
+        position: relative;
+        display: flex !important;
+        page-break-after: always;
+        width: var(--w);
+        height: var(--h);
+      }
+      .notes { display: none !important; }
+      @page { size: 16in 9in; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <main class="deck" id="deck">
+      <section class="slide active" data-title="Title">
+        <div class="topline"><div class="brand">Bay Labs</div><div class="count">Memory for Agents<br>15-minute talk</div></div>
+        <div class="content hero-grid">
+          <div>
+            <h1>Memory for AI agents.</h1>
+            <p class="subhead">What breaks, what works, and how to build it.</p>
+          </div>
+          <img class="hero-logo" src="memory-agents-assets/baylabs-logo-clear.png" alt="Bay Labs logo">
+        </div>
+        <div class="footer"><div>Abdullah Al-Hayali</div><div>Bay Labs Research / July 2026</div></div>
+        <div class="notes">Open directly: this is a practical talk about how to add memory to agents without turning the prompt into a junk drawer.</div>
+      </section>
+
+      <section class="slide" data-title="Why agents">
+        <div class="topline"><div class="brand">01 / why agents</div><div class="count"></div></div>
+        <div class="content">
+          <h2>Use agents for workflows, not answers.</h2>
+          <div class="plain-grid">
+            <div class="plain-item"><h3>Read state</h3><p>Look at the current app, document, ticket, account, or repo.</p></div>
+            <div class="plain-item"><h3>Use tools</h3><p>Call APIs, draft work, update records, check results.</p></div>
+            <div class="plain-item"><h3>Continue work</h3><p>Carry decisions, preferences, and open loops across steps.</p></div>
+          </div>
+        </div>
+        <div class="footer"><div>Rule of thumb</div><div>Agents are for workflows, not just conversations.</div></div>
+        <div class="notes">The dividing line: if the product only needs a response, a model call may be enough. If it needs to read state, take action, and keep going, you are building an agent.</div>
+      </section>
+
+      <section class="slide" data-title="Agent loop">
+        <div class="topline"><div class="brand">02 / agent loop</div><div class="count"></div></div>
+        <div class="content">
+          <h2>An agent is a loop around a model.</h2>
+          <div class="loop">
+            <div class="loop-step"><h3>Input</h3><p>User asks, app state changes, or an event arrives.</p></div>
+            <div class="loop-step"><h3>Context</h3><p>Fetch relevant app state and prior memory.</p></div>
+            <div class="loop-step"><h3>Reason</h3><p>The model chooses the next step.</p></div>
+            <div class="loop-step"><h3>Act</h3><p>Call tools, write data, or produce work.</p></div>
+            <div class="loop-step"><h3>Verify</h3><p>Check the result against reality.</p></div>
+            <div class="loop-step"><h3>Remember</h3><p>Update durable state for the next run.</p></div>
+          </div>
+        </div>
+        <div class="footer"><div>Core idea</div><div>The model is powerful; the surrounding system makes it dependable.</div></div>
+        <div class="notes">A lot of agent demos focus on the reasoning step. In production, the quality usually comes from the harness: context selection, tool boundaries, verification, persistence, and memory maintenance.</div>
+      </section>
+
+      <section class="slide" data-title="Naive full prompt">
+        <div class="topline"><div class="brand">03 / full prompt</div><div class="count"></div></div>
+        <div class="content split top">
+          <div>
+            <h2>Naive approach: put everything in the prompt.</h2>
+            <p class="subhead">It feels safe because nothing is lost. It fails because nothing is prioritized.</p>
+          </div>
+          <div class="bullets">
+            <div class="bullet"><span class="dot"></span><span><strong>Latency grows</strong> with every session and artifact.</span></div>
+            <div class="bullet"><span class="dot"></span><span><strong>Token cost grows</strong> even when the user asks something simple.</span></div>
+            <div class="bullet"><span class="dot"></span><span><strong>The prompt gets noisy</strong> and the model attends to the wrong thing.</span></div>
+          </div>
+        </div>
+        <div class="footer"><div>Failure mode</div><div>Recall by brute force is not memory.</div></div>
+        <div class="notes">This is the first thing teams try. It is fine for a demo or a small current-session assistant. It collapses when sessions pile up, facts change, or the application needs to be fast.</div>
+      </section>
+
+      <section class="slide" data-title="Naive vector logs">
+        <div class="topline"><div class="brand">04 / embeddings search</div><div class="count"></div></div>
+        <div class="content split top">
+          <div>
+            <h2>Naive approach: vector embeddings search.</h2>
+            <p class="subhead">Good for similarity search. Weak as the entire memory layer.</p>
+          </div>
+          <div class="grid2">
+            <div class="card"><h3>Names drift</h3><p>People, projects, aliases, and documents get referenced indirectly.</p></div>
+            <div class="card"><h3>Facts become stale</h3><p>Embedding search can retrieve superseded facts alongside current ones.</p></div>
+            <div class="card"><h3>Similarity lies</h3><p>Semantically close is not always useful for the current request.</p></div>
+            <div class="card"><h3>Append-only memory breaks</h3><p>If stale facts stay alive, retrieval keeps bringing them back.</p></div>
+          </div>
+        </div>
+        <div class="footer"><div>Failure mode</div><div>RAG over logs recalls history; it does not maintain memory.</div></div>
+        <div class="notes">Do not dunk on vector search too hard. It is a useful component. The problem is treating raw-log retrieval as the whole memory system. It has no opinion about identity, freshness, or conflicts.</div>
+      </section>
+
+      <section class="slide" data-title="Naive summary">
+        <div class="topline"><div class="brand">05 / rolling summary</div><div class="count"></div></div>
+        <div class="content split top">
+          <div>
+            <h2>Naive approach: keep one rolling summary.</h2>
+            <p class="subhead">Better than raw history, but too lossy for real workflows.</p>
+          </div>
+          <div class="bullets">
+            <div class="bullet"><span class="dot"></span><span><strong>Overcompression:</strong> details disappear because they looked unimportant earlier.</span></div>
+            <div class="bullet"><span class="dot"></span><span><strong>No structure:</strong> people, artifacts, and projects blur together.</span></div>
+            <div class="bullet"><span class="dot"></span><span><strong>Stale truth:</strong> summaries preserve clean prose, not update semantics.</span></div>
+          </div>
+        </div>
+        <div class="footer"><div>Failure mode</div><div>A summary is a view, not a database of current state.</div></div>
+        <div class="notes">A rolling summary is attractive because it is simple. But a summary is one blob. Long-running work needs multiple objects, relationships, freshness, conflict handling, and explicit updates.</div>
+      </section>
+
+      <section class="slide" data-title="Principle">
+        <div class="topline"><div class="brand">06 / principle</div><div class="count"></div></div>
+        <div class="content">
+          <div class="quote">Memory is not more context. It is a retrieval and update system.</div>
+          <div class="structure-layout">
+            <div class="structure-list">
+              <div class="structure-row"><h3>What</h3><p>What is worth remembering?</p></div>
+              <div class="structure-row"><h3>Structure</h3><p>Store facts as fields on typed records, not as another chunk of transcript.</p></div>
+              <div class="structure-row"><h3>Read</h3><p>Retrieve the relevant record for the current request.</p></div>
+              <div class="structure-row"><h3>Write</h3><p>Update the record when the fact changes.</p></div>
+            </div>
+            <div class="memory-record-example">
+              <h3>Example record</h3>
+              <pre>{
+  type: "project",
+  id: "launch-plan",
+  facts: {
+    launch_date: {
+      value: "2026-07-18",
+      source: "planning doc",
+      updated_at: "2026-07-09"
+    }
+  },
+  links: ["doc:brief", "audience:marketing"]
+}</pre>
+              <p class="callout">If the launch moves, update <strong>launch_date</strong>. Do not keep two competing facts alive.</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><div>Source</div><div>Bay Labs Research, "Memory for Long-Running Agents"</div></div>
+        <div class="notes">This is the central line of the talk. The better starting point is not how to fit more into the model. It is how to maintain useful application state and expose only the relevant slice.</div>
+      </section>
+
+      <section class="slide" data-title="Runtime architecture">
+        <div class="topline"><div class="brand">07 / runtime pattern</div><div class="count"></div></div>
+        <div class="content split">
+          <div>
+            <h2>Do less on the main path. Update after.</h2>
+            <p class="subhead">Identify context, retrieve narrowly, inject compactly, respond, then update memory asynchronously.</p>
+          </div>
+          <div class="system-frame">
+            <img src="memory-agents-assets/system-diagram.svg" alt="Long-running agent memory architecture diagram">
+          </div>
+        </div>
+        <div class="footer"><div>Runtime flow</div><div>Identify -> retrieve -> inject -> respond -> update</div></div>
+        <div class="notes">Walk this slide left to right. The key implementation detail is that memory updates should not slow the user-facing response. The agent can retrieve before answering, but the consolidation work can happen in the background.</div>
+      </section>
+
+      <section class="slide" data-title="System diagram">
+        <div class="topline"><div class="brand">08 / system diagram</div><div class="count"></div></div>
+        <div class="content">
+          <div class="diagram-full">
+            <img src="memory-agents-assets/system-diagram.svg" alt="Long-running agent memory architecture diagram">
+          </div>
+        </div>
+        <div class="notes">Use this as the visual pause after the runtime explanation. The top half is the request path. The bottom half is the memory store that gets read and updated.</div>
+      </section>
+
+      <section class="slide" data-title="Stored memory records">
+        <div class="topline"><div class="brand">09 / stored memory records</div><div class="count"></div></div>
+        <div class="content">
+          <h2>Store memory as updateable records.</h2>
+          <p class="subhead">This is the lower half of the diagram: the data the runtime reads from and writes back to.</p>
+          <div class="record">
+            <div class="record-name"><span>Structured record</span><strong>Memory object</strong><span>fields + links</span></div>
+            <div class="record-fields">
+              <div class="field"><h3>Facts</h3><p>Durable statements that should survive across sessions.</p></div>
+              <div class="field"><h3>Preferences</h3><p>Working style, tone, constraints, and recurring choices.</p></div>
+              <div class="field"><h3>Open loops</h3><p>Unresolved items, pending follow-ups, and assumptions.</p></div>
+              <div class="field"><h3>Links</h3><p>People, projects, docs, accounts, and related entities.</p></div>
+            </div>
+          </div>
+          <div class="grid3" style="margin-top: 28px;">
+            <div class="card compact"><h3>Audience</h3><p>People and groups the agent sees repeatedly.</p></div>
+            <div class="card compact"><h3>Work context</h3><p>Conversation, document, ticket, account, or workspace.</p></div>
+            <div class="card compact"><h3>Entity</h3><p>Projects, products, companies, topics, deadlines.</p></div>
+          </div>
+        </div>
+        <div class="footer"><div>Implementation note</div><div>Structured records give retrieval something cleaner than chat history.</div></div>
+        <div class="notes">This does not require a graph database. It can be relational tables, documents, dictionaries, or a graph DB. The important part is that records are typed, updateable, and linked, so retrieval can pull the current project, person, or artifact without searching every raw message.</div>
+      </section>
+
+      <section class="slide" data-title="Write path">
+        <div class="topline"><div class="brand">10 / write path</div><div class="count"></div></div>
+        <div class="content">
+          <h2>Remembering is a decision.</h2>
+          <div class="decision-row">
+            <div class="decision"><strong>Ignore</strong><p>Most interaction residue should not become durable memory.</p></div>
+            <div class="decision"><strong>Add</strong><p>New stable fact, preference, entity, or open loop.</p></div>
+            <div class="decision"><strong>Merge</strong><p>Same thing, different mention or alias.</p></div>
+            <div class="decision"><strong>Update</strong><p>Old fact is replaced by a newer truth.</p></div>
+            <div class="decision"><strong>Delete</strong><p>Outdated memory should stop being retrieved.</p></div>
+          </div>
+        </div>
+        <div class="footer"><div>Production rule</div><div>Append-only memory degrades when facts change.</div></div>
+        <div class="notes">The write path is what many teams skip. If the system only appends, it eventually retrieves contradictions. A useful memory system needs explicit rules for adding, merging, updating, deleting, and ignoring.</div>
+      </section>
+
+      <section class="slide" data-title="Build path">
+        <div class="topline"><div class="brand">11 / mvp path</div><div class="count"></div></div>
+        <div class="content">
+          <h2>Build the simple version first.</h2>
+          <p class="subhead">The point is to get a reliable memory loop before optimizing ranking, linking, or automation.</p>
+          <div class="ladder">
+            <div><div class="layer">Step 1</div><h3>Pick scope</h3><p>Choose one workflow where memory clearly changes the answer or action.</p></div>
+            <div><div class="layer">Step 2</div><h3>Define schema</h3><p>Decide the memory objects, fields, and relationships.</p></div>
+            <div><div class="layer">Step 3</div><h3>Retrieve small</h3><p>Use current context, direct links, and bounded ranking.</p></div>
+            <div><div class="layer">Step 4</div><h3>Write back</h3><p>Run extraction and updates after the response.</p></div>
+            <div><div class="layer">Step 5</div><h3>Evaluate</h3><p>Test relevance, freshness, latency, conflicts, and regressions.</p></div>
+          </div>
+        </div>
+        <div class="footer"><div>Practical MVP</div><div>Typed facts + bounded retrieval + async write-back beats a giant prompt.</div></div>
+        <div class="notes">This slide gives builders a concrete path. Do not start with the fanciest graph or autonomous memory optimizer. Start with a workflow, a schema, a retrieval boundary, and a write-back process you can inspect.</div>
+      </section>
+
+      <section class="slide" data-title="Research convergence">
+        <div class="topline"><div class="brand">12 / research convergence</div><div class="count"></div></div>
+        <div class="content">
+          <h2>Research trajectory.</h2>
+          <div class="plain-grid" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="plain-item"><h3>Mem0: extract and consolidate</h3><p>Store important memory instead of replaying full context.</p></div>
+            <div class="plain-item"><h3>Reflective Memory Management</h3><p>Choose memory granularity and retrieval based on the current context.</p></div>
+            <div class="plain-item"><h3>A-Mem: adaptive memory</h3><p>Link, reorganize, and refine memory as new information arrives.</p></div>
+            <div class="plain-item"><h3>Agent memory systems survey</h3><p>Across many systems, recurring axes are storage, representation, read-back, and trace-derived updates.</p></div>
+          </div>
+        </div>
+        <div class="footer"><div>Read-through</div><div>Memory is becoming a data/system layer, not a prompt trick.</div></div>
+        <div class="notes">You do not need to unpack every paper. The useful point is convergence. Different groups are independently arriving at typed memory, consolidation, adaptive retrieval, maintenance, and cost trade-offs.</div>
+      </section>
+
+      <section class="slide" data-title="Close">
+        <div class="topline"><div class="brand">13 / closing</div><div class="count"></div></div>
+        <div class="content">
+          <h1>Remember selectively. Update reliably. Retrieve conservatively.</h1>
+          <p class="subhead">The best memory systems make the prompt smaller, not bigger.</p>
+          <div class="plain-grid" style="max-width: 1360px;">
+            <div class="plain-item"><h3>Retrieve less</h3><p>Identify context and pass only useful memory into the prompt.</p></div>
+            <div class="plain-item"><h3>Store better</h3><p>Use structured records instead of treating raw history as memory.</p></div>
+            <div class="plain-item"><h3>Update explicitly</h3><p>Merge, replace, delete, and ignore memory on purpose.</p></div>
+          </div>
+        </div>
+        <div class="footer"><div>Bay Labs Research</div><div>Memory for Long-Running Agents</div></div>
+        <div class="notes">End with the line from the article: the best memory systems do not remember the most. They remember selectively, update reliably, and retrieve conservatively.</div>
+      </section>
+
+      <section class="slide" data-title="Sources">
+        <div class="topline"><div class="brand">Appendix</div><div class="count"></div></div>
+        <div class="content">
+          <h2>Sources used.</h2>
+          <div class="source-list">
+            <div><strong>Bay Labs Research.</strong> <a href="https://www.baylabs.co/research/memory-for-long-running-agents" target="_blank" rel="noopener">"Memory for Long-Running Agents: What Actually Works."</a> April 29, 2026.</div>
+            <div><strong>Dive into Claude Code.</strong> Liu et al. <a href="https://arxiv.org/abs/2604.14228" target="_blank" rel="noopener">arXiv:2604.14228</a>. Agent systems as loops plus surrounding architecture.</div>
+            <div><strong>Mem0.</strong> Chhikara et al. <a href="https://arxiv.org/abs/2504.19413" target="_blank" rel="noopener">arXiv:2504.19413</a>. Extract, consolidate, retrieve long-term memory.</div>
+            <div><strong>Reflective Memory Management.</strong> Tan et al. <a href="https://arxiv.org/abs/2503.08026" target="_blank" rel="noopener">arXiv:2503.08026</a>. Memory granularity and adaptive retrieval.</div>
+            <div><strong>A-MEM.</strong> Xu et al. <a href="https://arxiv.org/abs/2502.12110" target="_blank" rel="noopener">arXiv:2502.12110</a>. Dynamic indexing, linking, and memory evolution.</div>
+            <div><strong>MemGPT.</strong> Packer et al. <a href="https://arxiv.org/abs/2310.08560" target="_blank" rel="noopener">arXiv:2310.08560</a>. Virtual context management and memory tiers.</div>
+            <div><strong>Generative Agents.</strong> Park et al. <a href="https://arxiv.org/abs/2304.03442" target="_blank" rel="noopener">arXiv:2304.03442</a>. Observation, reflection, planning, and retrieval.</div>
+            <div><strong>Agent Memory Systems index.</strong> <a href="https://zby.github.io/commonplace/agent-memory-systems/" target="_blank" rel="noopener">Running index</a> of memory-system papers and implementation patterns.</div>
+          </div>
+        </div>
+        <div class="footer"><div>Note</div><div>Appendix slide can be skipped during the 15-minute talk.</div></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const deck = document.getElementById("deck");
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let index = Number(localStorage.getItem("baylabs-memory-agents-slide") || 0);
+    if (!Number.isFinite(index) || index < 0 || index >= slides.length) index = 0;
+
+    function fit() {
+      const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080) * 0.965;
+      deck.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+
+    function show(i) {
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((slide, slideIndex) => slide.classList.toggle("active", slideIndex === index));
+      localStorage.setItem("baylabs-memory-agents-slide", String(index));
+    }
+
+    window.addEventListener("resize", fit);
+    document.addEventListener("keydown", (event) => {
+      if (["ArrowRight", "PageDown", " "].includes(event.key)) { event.preventDefault(); show(index + 1); }
+      if (["ArrowLeft", "PageUp", "Backspace"].includes(event.key)) { event.preventDefault(); show(index - 1); }
+      if (event.key.toLowerCase() === "n") document.body.classList.toggle("show-notes");
+      if (event.key === "Home") show(0);
+      if (event.key === "End") show(slides.length - 1);
+    });
+
+    fit();
+    show(index);
+  </script>
+</body>
+</html>
