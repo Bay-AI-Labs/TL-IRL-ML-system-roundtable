@@ -184,6 +184,174 @@
       letter-spacing: -.02em;
     }
 
+    .section-slide .content {
+      position: relative;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .section-number {
+      position: absolute;
+      right: 12px;
+      bottom: -58px;
+      color: var(--ink);
+      font-size: 310px;
+      line-height: .8;
+      letter-spacing: -.11em;
+      opacity: .055;
+      pointer-events: none;
+    }
+    .section-title {
+      max-width: 1200px;
+      font-size: 88px;
+      line-height: 1.02;
+      letter-spacing: -.055em;
+    }
+    .section-lead {
+      margin-top: 26px;
+      max-width: 1000px;
+      color: var(--muted);
+      font-size: 30px;
+      line-height: 1.34;
+      letter-spacing: -.025em;
+    }
+    .section-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 42px;
+      max-width: 1260px;
+    }
+    .section-tag {
+      border: 1px solid var(--line);
+      background: rgba(249,248,243,.84);
+      padding: 13px 17px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.2;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .taxonomy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      margin-top: 50px;
+    }
+    .taxonomy-item {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+    .taxonomy-item .label {
+      margin-bottom: 14px;
+      color: var(--green);
+      font-size: 17px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .taxonomy-item h3 {
+      margin-bottom: 14px;
+      font-size: 32px;
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      text-transform: none;
+    }
+    .taxonomy-item p {
+      color: var(--muted);
+      font-size: 24px;
+      line-height: 1.34;
+      letter-spacing: -.02em;
+    }
+    .tool-landscape {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 34px;
+      margin-top: 46px;
+    }
+    .tool-column {
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+    .tool-column .label {
+      margin-bottom: 12px;
+      color: var(--green);
+      font-size: 17px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .tool-column h3 {
+      margin-bottom: 12px;
+      font-size: 31px;
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      text-transform: none;
+    }
+    .tool-column p,
+    .tool-column li {
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.34;
+      letter-spacing: -.02em;
+    }
+    .tool-column ul {
+      margin: 18px 0 0;
+      padding-left: 24px;
+    }
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 34px 44px;
+      margin-top: 46px;
+    }
+    .question-item {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+    .question-item .label {
+      margin-bottom: 12px;
+      color: var(--green);
+      font-size: 16px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .question-item h3 {
+      margin-bottom: 12px;
+      font-size: 31px;
+      line-height: 1.14;
+      letter-spacing: -.035em;
+      text-transform: none;
+    }
+    .question-item p {
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.34;
+      letter-spacing: -.02em;
+    }
+    .do-dont-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+      margin-top: 46px;
+    }
+    .do-dont {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+    .do-dont h3 {
+      margin-bottom: 18px;
+      font-size: 31px;
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      text-transform: none;
+    }
+    .do-dont ul {
+      margin: 0;
+      padding-left: 24px;
+      color: var(--muted);
+      font-size: 24px;
+      line-height: 1.42;
+      letter-spacing: -.02em;
+    }
+
     .structure-layout {
       display: grid;
       grid-template-columns: .72fr 1.28fr;
@@ -490,7 +658,7 @@
   <div class="viewport">
     <main class="deck" id="deck">
       <section class="slide active" data-title="Title">
-        <div class="topline"><div class="brand">Bay Labs</div><div class="count">Memory for Agents<br>15-minute talk</div></div>
+        <div class="topline"><div class="brand">Bay Labs</div><div class="count">Memory Discussion<br>July 16, 2026</div></div>
         <div class="content hero-grid">
           <div>
             <h1>Memory for AI agents.</h1>
@@ -502,8 +670,23 @@
         <div class="notes">Open directly: this is a practical talk about how to add memory to agents without turning the prompt into a junk drawer.</div>
       </section>
 
+      <section class="slide section-slide" data-title="Section 1">
+        <div class="topline"><div class="brand">Section 01 / 04</div><div class="count"></div></div>
+        <div class="content">
+          <div class="section-number">01</div>
+          <h1 class="section-title">State of play.</h1>
+          <p class="section-lead">Where agents stand today, and why memory becomes the next systems problem once the model can use tools.</p>
+          <div class="section-tags">
+            <div class="section-tag">workflow agents</div>
+            <div class="section-tag">memory taxonomy</div>
+            <div class="section-tag">agent loop</div>
+          </div>
+        </div>
+        <div class="notes">Use this as a fast alignment slide. The room does not need a preamble; it needs the shared frame before the implementation detail starts.</div>
+      </section>
+
       <section class="slide" data-title="Why agents">
-        <div class="topline"><div class="brand">01 / why agents</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">01 / state of play</div><div class="count"></div></div>
         <div class="content">
           <h2>Use agents for workflows, not answers.</h2>
           <div class="plain-grid">
@@ -516,8 +699,34 @@
         <div class="notes">The dividing line: if the product only needs a response, a model call may be enough. If it needs to read state, take action, and keep going, you are building an agent.</div>
       </section>
 
+      <section class="slide" data-title="Memory taxonomy">
+        <div class="topline"><div class="brand">01 / state of play</div><div class="count"></div></div>
+        <div class="content">
+          <h2>Memory is three different things.</h2>
+          <p class="subhead">Most confusion comes from using one word for three layers of state.</p>
+          <div class="taxonomy-grid">
+            <div class="taxonomy-item">
+              <div class="label">01</div>
+              <h3>Context window</h3>
+              <p>What the model can see right now: prompt, current app state, selected snippets, tool results.</p>
+            </div>
+            <div class="taxonomy-item">
+              <div class="label">02</div>
+              <h3>Retrieved memory</h3>
+              <p>Past information pulled in for this run: similar cases, known preferences, linked project facts.</p>
+            </div>
+            <div class="taxonomy-item">
+              <div class="label">03</div>
+              <h3>Durable state</h3>
+              <p>The source of truth the system maintains: typed records, timestamps, links, and update rules.</p>
+            </div>
+          </div>
+        </div>
+        <div class="notes">This is the explicit taxonomy the review asked for. It lets you distinguish context engineering, retrieval, and true memory management before showing the loop.</div>
+      </section>
+
       <section class="slide" data-title="Agent loop">
-        <div class="topline"><div class="brand">02 / agent loop</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">01 / state of play</div><div class="count"></div></div>
         <div class="content">
           <h2>An agent is a loop around a model.</h2>
           <div class="loop">
@@ -533,8 +742,24 @@
         <div class="notes">A lot of agent demos focus on the reasoning step. In production, the quality usually comes from the harness: context selection, tool boundaries, verification, persistence, and memory maintenance.</div>
       </section>
 
+      <section class="slide section-slide" data-title="Section 2">
+        <div class="topline"><div class="brand">Section 02 / 04</div><div class="count"></div></div>
+        <div class="content">
+          <div class="section-number">02</div>
+          <h1 class="section-title">What breaks in production.</h1>
+          <p class="section-lead">Benchmarks reward recall. Products need freshness, latency, conflicts, and user-specific state to behave under pressure.</p>
+          <div class="section-tags">
+            <div class="section-tag">full prompt</div>
+            <div class="section-tag">vector embeddings</div>
+            <div class="section-tag">rolling summary</div>
+            <div class="section-tag">state management</div>
+          </div>
+        </div>
+        <div class="notes">This divider ties the three naive approaches to the organizer's production-failure question: what fails that the benchmark does not catch?</div>
+      </section>
+
       <section class="slide" data-title="Naive full prompt">
-        <div class="topline"><div class="brand">03 / full prompt</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">02 / production failures</div><div class="count"></div></div>
         <div class="content split top">
           <div>
             <h2>Naive approach: put everything in the prompt.</h2>
@@ -551,7 +776,7 @@
       </section>
 
       <section class="slide" data-title="Naive vector logs">
-        <div class="topline"><div class="brand">04 / embeddings search</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">02 / production failures</div><div class="count"></div></div>
         <div class="content split top">
           <div>
             <h2>Naive approach: vector embeddings search.</h2>
@@ -569,7 +794,7 @@
       </section>
 
       <section class="slide" data-title="Naive summary">
-        <div class="topline"><div class="brand">05 / rolling summary</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">02 / production failures</div><div class="count"></div></div>
         <div class="content split top">
           <div>
             <h2>Naive approach: keep one rolling summary.</h2>
@@ -586,7 +811,7 @@
       </section>
 
       <section class="slide" data-title="Principle">
-        <div class="topline"><div class="brand">06 / principle</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">02 / production failures</div><div class="count"></div></div>
         <div class="content">
           <div class="quote">Memory is not more context. It is a retrieval and update system.</div>
           <div class="structure-layout">
@@ -618,8 +843,24 @@
         <div class="notes">This is the central line of the talk. The better starting point is not how to fit more into the model. It is how to maintain useful application state and expose only the relevant slice.</div>
       </section>
 
+      <section class="slide section-slide" data-title="Section 3">
+        <div class="topline"><div class="brand">Section 03 / 04</div><div class="count"></div></div>
+        <div class="content">
+          <div class="section-number">03</div>
+          <h1 class="section-title">Build vs buy.</h1>
+          <p class="section-lead">The decision is not whether to buy "memory." It is which parts of extraction, storage, retrieval, and update semantics you want to own.</p>
+          <div class="section-tags">
+            <div class="section-tag">runtime pattern</div>
+            <div class="section-tag">structured records</div>
+            <div class="section-tag">write path</div>
+            <div class="section-tag">tooling landscape</div>
+          </div>
+        </div>
+        <div class="notes">This is the missing section from the review. It turns the implementation slides into the answer to "what should teams build, buy, or evaluate?"</div>
+      </section>
+
       <section class="slide" data-title="Runtime architecture">
-        <div class="topline"><div class="brand">07 / runtime pattern</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">03 / build vs buy</div><div class="count"></div></div>
         <div class="content split">
           <div>
             <h2>Do less on the main path. Update after.</h2>
@@ -634,7 +875,7 @@
       </section>
 
       <section class="slide" data-title="System diagram">
-        <div class="topline"><div class="brand">08 / system diagram</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">03 / build vs buy</div><div class="count"></div></div>
         <div class="content">
           <div class="diagram-full">
             <img src="memory-agents-assets/system-diagram.svg" alt="Long-running agent memory architecture diagram">
@@ -644,7 +885,7 @@
       </section>
 
       <section class="slide" data-title="Stored memory records">
-        <div class="topline"><div class="brand">09 / stored memory records</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">03 / build vs buy</div><div class="count"></div></div>
         <div class="content">
           <h2>Store memory as updateable records.</h2>
           <p class="subhead">This is the lower half of the diagram: the data the runtime reads from and writes back to.</p>
@@ -668,7 +909,7 @@
       </section>
 
       <section class="slide" data-title="Write path">
-        <div class="topline"><div class="brand">10 / write path</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">03 / build vs buy</div><div class="count"></div></div>
         <div class="content">
           <h2>Remembering is a decision.</h2>
           <div class="decision-row">
@@ -684,7 +925,7 @@
       </section>
 
       <section class="slide" data-title="Build path">
-        <div class="topline"><div class="brand">11 / mvp path</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">03 / build vs buy</div><div class="count"></div></div>
         <div class="content">
           <h2>Build the simple version first.</h2>
           <p class="subhead">The point is to get a reliable memory loop before optimizing ranking, linking, or automation.</p>
@@ -700,8 +941,92 @@
         <div class="notes">This slide gives builders a concrete path. Do not start with the fanciest graph or autonomous memory optimizer. Start with a workflow, a schema, a retrieval boundary, and a write-back process you can inspect.</div>
       </section>
 
+      <section class="slide" data-title="Tooling landscape">
+        <div class="topline"><div class="brand">03 / build vs buy</div><div class="count"></div></div>
+        <div class="content">
+          <h2>Three ways teams approach memory tooling.</h2>
+          <p class="subhead">The real decision is where the source of truth lives, and who owns freshness when facts change.</p>
+          <div class="tool-landscape">
+            <div class="tool-column">
+              <div class="label">Buy / integrate</div>
+              <h3>Managed memory layer</h3>
+              <p>Use a purpose-built memory service when you want extraction, consolidation, and retrieval packaged.</p>
+              <ul>
+                <li>Examples: Mem0, Zep</li>
+                <li>Best when speed matters more than custom semantics</li>
+              </ul>
+            </div>
+            <div class="tool-column">
+              <div class="label">Compose</div>
+              <h3>Framework memory</h3>
+              <p>Use the agent framework to organize short-term state, checkpoints, and graph-level persistence.</p>
+              <ul>
+                <li>Examples: LangGraph memory, framework checkpoints</li>
+                <li>Best when workflow control is the core problem</li>
+              </ul>
+            </div>
+            <div class="tool-column">
+              <div class="label">Build</div>
+              <h3>Application-owned state</h3>
+              <p>Use your own database, schemas, permissions, and update rules when memory is product state.</p>
+              <ul>
+                <li>Examples: relational tables, document store, graph DB</li>
+                <li>Best when correctness and governance matter</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><div>Tradeoff</div><div>Buy convenience; own semantics when memory becomes product state.</div></div>
+        <div class="notes">This is not a vendor ranking. The point is to give the audience names they recognize and a decision boundary: use tools for extraction/retrieval, but be careful outsourcing the truth model of your product.</div>
+      </section>
+
+      <section class="slide section-slide" data-title="Section 4">
+        <div class="topline"><div class="brand">Section 04 / 04</div><div class="count"></div></div>
+        <div class="content">
+          <div class="section-number">04</div>
+          <h1 class="section-title">Open questions.</h1>
+          <div class="section-tags">
+            <div class="section-tag">source of truth</div>
+            <div class="section-tag">evaluation</div>
+            <div class="section-tag">privacy and control</div>
+            <div class="section-tag">field report</div>
+          </div>
+        </div>
+        <div class="notes">This divider answers the meeting request directly: leave room for guided discussion without turning the deck into a dictator flow.</div>
+      </section>
+
+      <section class="slide" data-title="Open questions">
+        <div class="topline"><div class="brand">04 / open questions</div><div class="count"></div></div>
+        <div class="content">
+          <div class="question-grid" style="margin-top: 0;">
+            <div class="question-item">
+              <div class="label">01 / source of truth</div>
+              <h3>Should memory be separate from product data?</h3>
+              <p>Which facts belong in an agent memory store, and which should update the product database directly?</p>
+            </div>
+            <div class="question-item">
+              <div class="label">02 / evaluation</div>
+              <h3>How do teams measure memory quality?</h3>
+              <p>Retrieval relevance is not enough. Freshness, conflict resolution, latency, and user trust matter too.</p>
+            </div>
+            <div class="question-item">
+              <div class="label">03 / control</div>
+              <h3>What should users be able to inspect or delete?</h3>
+              <p>Long-term memory changes the product contract: visibility, consent, retention, and correction become UX issues.</p>
+            </div>
+            <div class="question-item">
+              <div class="label">04 / architecture</div>
+              <h3>What is working in production right now?</h3>
+              <p>Managed memory, framework persistence, custom schemas, hybrid RAG, or something more boring and reliable?</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer"><div>Discussion prompt</div><div>What works, what breaks, and what would you not outsource?</div></div>
+        <div class="notes">These are deliberately broad. The goal is to nudge the room toward useful evidence: what is working, what is failing, and what boundaries teams are drawing.</div>
+      </section>
+
       <section class="slide" data-title="Research convergence">
-        <div class="topline"><div class="brand">12 / research convergence</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">04 / open questions</div><div class="count"></div></div>
         <div class="content">
           <h2>Research trajectory.</h2>
           <div class="plain-grid" style="grid-template-columns: repeat(4, 1fr);">
@@ -716,14 +1041,27 @@
       </section>
 
       <section class="slide" data-title="Close">
-        <div class="topline"><div class="brand">13 / closing</div><div class="count"></div></div>
+        <div class="topline"><div class="brand">04 / open questions</div><div class="count"></div></div>
         <div class="content">
           <h1>Remember selectively. Update reliably. Retrieve conservatively.</h1>
           <p class="subhead">The best memory systems make the prompt smaller, not bigger.</p>
-          <div class="plain-grid" style="max-width: 1360px;">
-            <div class="plain-item"><h3>Retrieve less</h3><p>Identify context and pass only useful memory into the prompt.</p></div>
-            <div class="plain-item"><h3>Store better</h3><p>Use structured records instead of treating raw history as memory.</p></div>
-            <div class="plain-item"><h3>Update explicitly</h3><p>Merge, replace, delete, and ignore memory on purpose.</p></div>
+          <div class="do-dont-grid">
+            <div class="do-dont">
+              <h3>Do</h3>
+              <ul>
+                <li>Start with one workflow where memory changes the action.</li>
+                <li>Store typed records with owners, timestamps, and links.</li>
+                <li>Evaluate freshness, conflicts, latency, and user trust.</li>
+              </ul>
+            </div>
+            <div class="do-dont">
+              <h3>Don&apos;t</h3>
+              <ul>
+                <li>Treat the transcript as the source of truth.</li>
+                <li>Assume semantic similarity means operational relevance.</li>
+                <li>Let stale facts stay retrievable forever.</li>
+              </ul>
+            </div>
           </div>
         </div>
         <div class="footer"><div>Bay Labs Research</div><div>Memory for Long-Running Agents</div></div>
